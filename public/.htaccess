@@ -1,0 +1,73 @@
+# Apache Configuration for GoDaddy Linux Shared Hosting (cPanel)
+# Compatible with both Subdomain (auto.domain.com) and Subfolder (/shareauto) deployments
+Options -Indexes
+
+# MIME types to ensure JavaScript and CSS are served correctly by Apache
+<IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
+  AddType text/css .css
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+  AddType application/json .json
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(), focus-without-user-activation=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always set Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+
+  # Immutable long-term caching for hashed Next.js static bundles
+  <FilesMatch "\.(js|mjs|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Do not cache HTML files so users always receive the latest build
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
+
+# Block sensitive extensions if placed in webroot
+<FilesMatch "\.(sql|md|log|bak|example\.php)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS in production (skip on localhost and when already on https via proxy)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteCond %{HTTP:X-Forwarded-SSL} !on [NC]
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Allow direct access to existing physical files & directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Direct pass-through for Next.js static assets (_next/)
+  RewriteRule ^_next/ - [L]
+
+  # If _next is requested via a subfolder prefix (e.g., /shareauto/_next/... or /deploy-shareauto/_next/...), rewrite to _next/
+  RewriteRule ^.*?_next/(.*)$ _next/$1 [L,QSA]
+
+  # Pass /api/ requests directly to PHP endpoints
+  RewriteRule ^api/ - [L]
+  RewriteRule ^.*?api/(.*)$ api/$1 [L,QSA]
+
+  # Route clean URLs for static export pages
+  RewriteRule ^admin/?$ admin/index.html [L]
+  RewriteRule ^join/?$ join/index.html [L]
+  RewriteRule ^404/?$ 404/index.html [L]
+
+  # SPA client-side routing fallback (only for page navigations, NOT for missing static assets)
+  RewriteCond %{REQUEST_URI} !\.(js|mjs|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|json|map)$ [NC]
+  RewriteRule ^ index.html [L]
+</IfModule>

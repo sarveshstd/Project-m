@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.next-build/
+out/
+deploy/
+deploy-subfolder/
+api/config.production.php
+.DS_Store
+*.log
+*.zip
+*.tsbuildinfo
+

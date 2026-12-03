@@ -1,0 +1,19 @@
+# Place this file in your cPanel public_html/.htaccess (Document Root)
+# If your ShareAuto application is hosted inside public_html/shareauto/
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Forward any root _next static bundle requests to the shareauto subfolder
+  RewriteCond %{REQUEST_URI} ^/_next/
+  RewriteCond %{DOCUMENT_ROOT}/_next !-d
+  RewriteCond %{DOCUMENT_ROOT}/shareauto/_next -d
+  RewriteRule ^_next/(.*)$ /shareauto/_next/$1 [L,QSA]
+
+  # Forward any root /api/ requests to the shareauto API folder
+  RewriteCond %{REQUEST_URI} ^/api/
+  RewriteCond %{DOCUMENT_ROOT}/api !-d
+  RewriteCond %{DOCUMENT_ROOT}/shareauto/api -d
+  RewriteRule ^api/(.*)$ /shareauto/api/$1 [L,QSA]
+</IfModule>
+

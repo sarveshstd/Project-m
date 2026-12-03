@@ -1,0 +1,7 @@
+# Protect internal PHP configuration and helper includes on Apache / GoDaddy cPanel
+Options -Indexes
+
+<FilesMatch "^(config\.php|config\.production\.php|bootstrap\.php)$">
+  Require all denied
+</FilesMatch>
+

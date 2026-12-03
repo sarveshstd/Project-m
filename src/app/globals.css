@@ -1,0 +1,672 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --auto-yellow: #facc15;
+  --auto-yellow-hover: #eab308;
+  --auto-yellow-soft: #fefce8;
+  --auto-black: #1e293b;
+  --auto-surface: #f8fafc;
+  --auto-card: #ffffff;
+  --auto-border: #e2e8f0;
+  --auto-control-border: #94a3b8;
+  --auto-text: #1e293b;
+  --auto-muted: #64748b;
+  --auto-danger: #9f1239;
+  --auto-danger-bg: #fff1f2;
+  --auto-success: #065f46;
+  --auto-success-bg: #ecfdf5;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+/* ============================================================================
+   1. DARK MODE THEME (Normal clean slate dark palette)
+   ============================================================================ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --auto-yellow: #facc15;
+  --auto-yellow-hover: #fde047;
+  --auto-yellow-soft: #292524;
+  --auto-black: #0f172a;
+  --auto-surface: #0b1120;
+  --auto-card: #111827;
+  --auto-border: #1e293b;
+  --auto-control-border: #334155;
+  --auto-text: #f1f5f9;
+  --auto-muted: #94a3b8;
+  --auto-danger: #fda4af;
+  --auto-danger-bg: #2d121a;
+  --auto-success: #6ee7b7;
+  --auto-success-bg: #0c2920;
+
+  --color-white: #111827;
+  --color-slate-50: #0b1120;
+  --color-slate-100: #1e293b;
+  --color-slate-200: #1e293b;
+  --color-slate-300: #334155;
+  --color-slate-400: #64748b;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #cbd5e1;
+  --color-slate-700: #e2e8f0;
+  --color-slate-800: #f1f5f9;
+  --color-slate-900: #f8fafc;
+  --color-slate-950: #ffffff;
+
+  --color-amber-50: #292112;
+  --color-amber-100: #3d2f12;
+  --color-amber-200: #715116;
+  --color-amber-300: #fbbf24;
+  --color-amber-500: #fbbf24;
+  --color-amber-600: #fcd34d;
+  --color-amber-700: #fde68a;
+  --color-amber-800: #fef08a;
+  --color-amber-900: #fef9c3;
+  --color-amber-950: #fefce8;
+
+  --color-teal-50: #0c2924;
+  --color-teal-100: #113a33;
+  --color-teal-200: #1d574c;
+  --color-teal-600: #2dd4bf;
+  --color-teal-700: #5eead4;
+  --color-teal-800: #99f6e4;
+  --color-teal-900: #ccfbf1;
+
+  --color-rose-50: #2d121b;
+  --color-rose-100: #451827;
+  --color-rose-200: #70213b;
+  --color-rose-500: #fb7185;
+  --color-rose-600: #fb7185;
+  --color-rose-700: #fda4af;
+  --color-rose-800: #fecdd3;
+  --color-rose-900: #ffe4e6;
+}
+
+/* ============================================================================
+   2. M-AUTO MODE THEME (Signature Maharashtra Kaali-Peeli Yellow & Black)
+   ============================================================================ */
+:root[data-theme="m-auto"] {
+  color-scheme: light;
+  --auto-yellow: #facc15;
+  --auto-yellow-hover: #eab308;
+  --auto-yellow-soft: #fef9c3;
+  --auto-black: #111113;
+  --auto-surface: #fefce8;
+  --auto-card: #ffffff;
+  --auto-border: #111113;
+  --auto-control-border: #111113;
+  --auto-text: #111113;
+  --auto-muted: #3f3f46;
+
+  /* Keep slate-200/300 & amber-200/300 distinct so icons, dots, and badges on dark/yellow buttons never vanish */
+  --color-slate-50: #fefce8;
+  --color-slate-100: #fef9c3;
+  --color-slate-200: #d4d4d8;
+  --color-slate-300: #a1a1aa;
+  --color-slate-800: #111113;
+  --color-slate-900: #111113;
+  --color-amber-50: #fef9c3;
+  --color-amber-100: #fef08a;
+  --color-amber-200: #fde047;
+  --color-amber-300: #facc15;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background-color: var(--auto-surface);
+  color: var(--auto-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Canonical Visually Hidden utility (keeps skip links focusable) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus,
+.skip-link:active {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 9999;
+  padding: 0.5rem 0.875rem;
+  background-color: var(--auto-black);
+  color: #ffffff;
+  font-weight: 600;
+  border: 1.5px solid var(--auto-yellow);
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+/* Accessible focus indicator (>= 3:1 contrast) */
+:where(a:any-link, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid #64748b;
+  outline-offset: 2px;
+}
+
+:root[data-theme="m-auto"] :where(a:any-link, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid #111113;
+}
+
+/* Top accent stripe: minimal in Light/Dark, Kaali-Peeli checker in M-Auto Mode */
+.auto-stripe {
+  height: 2px;
+  background: linear-gradient(90deg, var(--auto-border) 0%, #facc15 50%, var(--auto-border) 100%);
+}
+
+:root[data-theme="m-auto"] .auto-stripe {
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #facc15 0px,
+    #facc15 12px,
+    #111113 12px,
+    #111113 24px
+  );
+  border-bottom: 2px solid #111113;
+}
+
+:root[data-theme="m-auto"] header {
+  background-color: #111113 !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #facc15 !important;
+}
+
+/* Only brand title/subtitle inside header get light gold/white — never buttons, links, or badges */
+:root[data-theme="m-auto"] header > div > div:first-child span:not(button *),
+:root[data-theme="m-auto"] header > div > div:first-child p {
+  color: #fef08a !important;
+}
+
+/* User profile pill inside dark M-Auto header */
+:root[data-theme="m-auto"] header button[title="Open Profile"] {
+  background-color: #27272a !important;
+  border: 1px solid #facc15 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="m-auto"] header button[title="Open Profile"] > span:last-child {
+  color: #ffffff !important;
+}
+
+:root[data-theme="m-auto"] header button[title="Open Profile"] > span:first-child {
+  background-color: #facc15 !important;
+  color: #111113 !important;
+}
+
+/* Action buttons/links in M-Auto header ("Post Auto", "Admin Portal", "Resident Stand", "Sign out", "Refresh") */
+:root[data-theme="m-auto"] header :is(a, button):is(.bg-white, .bg-slate-50) {
+  background-color: #27272a !important;
+  border-color: #52525b !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="m-auto"] header :is(a, button):is(.bg-white, .bg-slate-50) :is(span, svg) {
+  color: #facc15 !important;
+}
+
+:root[data-theme="m-auto"] header button.bg-amber-100\/90 {
+  background-color: #facc15 !important;
+  border-color: #fde047 !important;
+  color: #111113 !important;
+}
+
+:root[data-theme="m-auto"] header button.bg-amber-100\/90 :is(span, svg) {
+  color: #111113 !important;
+}
+
+/* Desktop navigation bar inside M-Auto header */
+:root[data-theme="m-auto"] header nav {
+  background-color: #18181b !important;
+  border-top-color: #27272a !important;
+}
+
+:root[data-theme="m-auto"] header nav button[aria-current="page"] {
+  background-color: #facc15 !important;
+  color: #111113 !important;
+  font-weight: 700;
+}
+
+:root[data-theme="m-auto"] header nav button[aria-current="page"] :is(span:not(.rounded-full), svg) {
+  color: #111113 !important;
+}
+
+:root[data-theme="m-auto"] header nav button[aria-current="page"] span.rounded-full {
+  background-color: #111113 !important;
+  color: #facc15 !important;
+}
+
+:root[data-theme="m-auto"] header nav button:not([aria-current="page"]) {
+  color: #f4f4f5 !important;
+}
+
+:root[data-theme="m-auto"] header nav button:not([aria-current="page"]) span:not(.rounded-full) {
+  color: #f4f4f5 !important;
+}
+
+:root[data-theme="m-auto"] header nav button:not([aria-current="page"]) svg {
+  color: #facc15 !important;
+}
+
+:root[data-theme="m-auto"] header nav button:not([aria-current="page"]) span.rounded-full {
+  background-color: #facc15 !important;
+  color: #111113 !important;
+}
+
+/* Mobile bottom tab bar in M-Auto mode */
+:root[data-theme="m-auto"] nav[aria-label="Mobile"] {
+  background-color: #111113 !important;
+  border-top: 2px solid #facc15 !important;
+}
+
+:root[data-theme="m-auto"] nav[aria-label="Mobile"] button[aria-current="page"] :is(span:not(.rounded-full), svg) {
+  color: #facc15 !important;
+}
+
+:root[data-theme="m-auto"] nav[aria-label="Mobile"] button:not([aria-current="page"]) :is(span:not(.rounded-full), svg) {
+  color: #d4d4d8 !important;
+}
+
+:root[data-theme="m-auto"] nav[aria-label="Mobile"] span.rounded-full {
+  background-color: #facc15 !important;
+  color: #111113 !important;
+}
+
+/* ThemeSwitcher high-contrast guarantees across all themes & placements */
+:root[data-theme="m-auto"] .theme-switcher {
+  background-color: #18181b !important;
+  border-color: #52525b !important;
+}
+
+:root[data-theme="m-auto"] .theme-switcher .theme-switcher-btn:not(.theme-switcher-btn-active) {
+  color: #e4e4e7 !important;
+}
+
+:root[data-theme="m-auto"] .theme-switcher .theme-switcher-btn:not(.theme-switcher-btn-active) :is(span, svg) {
+  color: #e4e4e7 !important;
+}
+
+:root[data-theme="m-auto"] .theme-switcher .theme-switcher-btn-active {
+  background-color: #facc15 !important;
+  color: #111113 !important;
+}
+
+:root[data-theme="m-auto"] .theme-switcher .theme-switcher-btn-active :is(span, svg) {
+  color: #111113 !important;
+}
+
+/* M-Auto Mode Primary Dark Buttons (Take seat, Sign In, Post Today's Ride, Approve, Save Profile, etc.) */
+:root[data-theme="m-auto"] :is(button, a, label):is(.bg-slate-800, .bg-slate-900) {
+  background-color: #111113 !important;
+  color: #ffffff !important;
+  border-color: #111113 !important;
+}
+
+:root[data-theme="m-auto"] :is(button, a, label):is(.bg-slate-800, .bg-slate-900) span:not(.rounded-full) {
+  color: #ffffff !important;
+}
+
+:root[data-theme="m-auto"] :is(button, a, label):is(.bg-slate-800, .bg-slate-900) svg {
+  color: #facc15 !important;
+}
+
+:root[data-theme="m-auto"] :is(button, a, label):is(.bg-slate-800, .bg-slate-900) span.bg-amber-300 {
+  background-color: #facc15 !important;
+}
+
+/* M-Auto Mode Amber/Yellow Action Buttons (Call, Publish Ride, Upload Photo, Pending Verification Banner) */
+:root[data-theme="m-auto"] :is(button, label):is(.bg-amber-100\/90, .bg-amber-50) {
+  background-color: #facc15 !important;
+  border-color: #111113 !important;
+  color: #111113 !important;
+}
+
+:root[data-theme="m-auto"] :is(button, label):is(.bg-amber-100\/90, .bg-amber-50) :is(span, svg) {
+  color: #111113 !important;
+}
+
+:root[data-theme="m-auto"] article {
+  border-width: 1.5px;
+  border-color: #111113;
+  box-shadow: 2px 2px 0px #111113;
+}
+
+/* Dark mode button/input adjustments so inverted slate-800/900 & child spans/icons stay high-contrast */
+:root[data-theme="dark"] :is(.bg-slate-800, .bg-slate-900) {
+  background-color: #facc15 !important;
+  color: #0f172a !important;
+  border-color: #facc15 !important;
+}
+
+:root[data-theme="dark"] :is(.bg-slate-800, .bg-slate-900) :is(span:not(.rounded-full), svg) {
+  color: #0f172a !important;
+}
+
+:root[data-theme="dark"] :is(.bg-slate-800, .bg-slate-900) span.bg-amber-300 {
+  background-color: #0f172a !important;
+}
+
+:root[data-theme="dark"] :is(.bg-slate-800, .bg-slate-900) span.rounded-full {
+  background-color: #0f172a !important;
+  color: #facc15 !important;
+}
+
+/* Native <dialog> top-layer & scroll containment rules */
+dialog {
+  margin: auto;
+  inset: 0;
+  padding: 0;
+  border: 1px solid var(--auto-border);
+  border-radius: 0.875rem;
+  background-color: var(--auto-card);
+  color: var(--auto-text);
+  max-inline-size: min(28rem, calc(100dvw - 1.5rem));
+  inline-size: calc(100dvw - 1.5rem);
+  max-block-size: calc(100dvh - 2rem);
+}
+
+:root[data-theme="m-auto"] dialog {
+  border: 2px solid #111113;
+  box-shadow: 4px 4px 0px #111113;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+/* Moving Front-Facing Auto Rickshaw Loader Animations */
+@keyframes autoCabGlide {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px) scale(1);
+  }
+  25% {
+    transform: translateX(-2.5px) translateY(-2.5px) scale(1.015);
+  }
+  50% {
+    transform: translateX(0px) translateY(1px) scale(1.025);
+  }
+  75% {
+    transform: translateX(2.5px) translateY(-2px) scale(1.015);
+  }
+}
+
+@keyframes autoRoadDash {
+  0% {
+    stroke-dashoffset: 22;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes autoWiperSweep {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-52deg);
+  }
+}
+
+@keyframes autoHeadlightPulse {
+  0%, 100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.auto-loader-cab {
+  transform-origin: 100px 140px;
+  animation: autoCabGlide 1.8s ease-in-out infinite;
+}
+
+.auto-loader-road {
+  animation: autoRoadDash 0.9s linear infinite;
+}
+
+.auto-loader-wiper {
+  transform-origin: 100px 131px;
+  animation: autoWiperSweep 1.3s ease-in-out infinite;
+}
+
+.auto-loader-glow {
+  animation: autoHeadlightPulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-loader-cab,
+  .auto-loader-road,
+  .auto-loader-wiper,
+  .auto-loader-glow {
+    animation: none;
+  }
+}
+
+/* Form controls: >=16px font-size prevents iOS zoom; accessible target height */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font-size: 1rem;
+  min-block-size: 40px;
+  accent-color: #eab308;
+  background-color: var(--auto-card);
+  color: var(--auto-text);
+  box-sizing: border-box;
+}
+
+input[type="time"],
+input[type="date"] {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: #eab308;
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+}
+
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select {
+    min-block-size: 42px;
+  }
+  button.tap-target {
+    min-block-size: 38px;
+  }
+}
+
+/* Post-interaction validation (:user-invalid + fallback) */
+.form-field .field-error-msg {
+  display: none;
+  color: var(--auto-danger);
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-block-start: 0.25rem;
+}
+
+.form-field :is(input, select, textarea):user-invalid,
+.form-field :is(input, select, textarea).user-invalid-fallback {
+  border-color: #fda4af !important;
+  background-color: var(--auto-danger-bg);
+}
+
+.form-field:has(:is(input, select, textarea):user-invalid) .field-error-msg,
+.form-field:has(:is(input, select, textarea).user-invalid-fallback) .field-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.form-field :is(input, select, textarea):user-valid {
+  border-color: #6ee7b7;
+}
+
+/* Responsive Admin Data Tables using @container queries & sticky headers */
+.responsive-table-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(580px, 75dvh);
+  container-type: inline-size;
+  border: 1px solid var(--auto-border);
+  border-radius: 0.75rem;
+  background: var(--auto-card);
+}
+
+.responsive-data-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+  font-size: 0.8125rem;
+}
+
+.responsive-data-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--auto-surface);
+  color: var(--auto-muted);
+}
+
+.responsive-data-table thead th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-block-end: 1px solid var(--auto-border);
+}
+
+.responsive-data-table th,
+.responsive-data-table td {
+  padding: 0.6rem 0.85rem;
+  border-block-end: 1px solid var(--auto-border);
+  vertical-align: top;
+}
+
+.responsive-data-table tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--auto-card);
+  font-weight: 600;
+  color: var(--auto-text);
+}
+
+.responsive-data-table tbody tr:hover td,
+.responsive-data-table tbody tr:hover th[scope="row"] {
+  background-color: var(--auto-surface);
+}
+
+@container (width < 680px) {
+  .responsive-data-table,
+  .responsive-data-table thead,
+  .responsive-data-table tbody,
+  .responsive-data-table tr,
+  .responsive-data-table th,
+  .responsive-data-table td {
+    display: block;
+  }
+
+  .responsive-data-table thead {
+    display: none;
+  }
+
+  .responsive-data-table tbody tr {
+    margin: 0.5rem;
+    border: 1px solid var(--auto-border);
+    border-radius: 0.625rem;
+    overflow: hidden;
+    background-color: var(--auto-card);
+  }
+
+  .responsive-data-table tbody th[scope="row"] {
+    position: sticky;
+    inset-block-start: 0;
+    background-color: var(--auto-surface);
+    color: var(--auto-text);
+    border-block-end: 1px solid var(--auto-border);
+  }
+
+  .responsive-data-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .responsive-data-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--auto-muted);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --auto-border: #64748b;
+    --auto-muted: #1e293b;
+  }
+}
+
+/* Forced Colors (Windows High Contrast) safety */
+@media (forced-colors: active) {
+  .auto-stripe {
+    background: Highlight;
+  }
+  dialog {
+    border: 2px solid CanvasText;
+  }
+}

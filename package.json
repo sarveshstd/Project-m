@@ -1,0 +1,31 @@
+{
+  "name": "maharashtra-share-auto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gated Community Share Auto Portal (Maharashtra Kaali-Peeli Theme) — Next.js Static Export + PHP/MySQL for GoDaddy Shared Hosting",
+  "scripts": {
+    "dev:api": "php -S 127.0.0.1:8080 -t .",
+    "dev:web": "next dev --port 3030",
+    "dev": "npx concurrently -k -n API,WEB \"npm run dev:api\" \"npm run dev:web\"",
+    "build": "node scripts/build.mjs",
+    "build:godaddy": "node scripts/build.mjs && node scripts/package-godaddy.mjs",
+    "db:init": "php database/seed.php",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.3"
+  }
+}
